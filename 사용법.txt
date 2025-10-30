@@ -1,0 +1,66 @@
+============================================================
+  Infragistics → Tabulator 변환기 사용 가이드
+============================================================
+
+1. 간편 실행 방법
+   - convert.bat 파일을 더블클릭하세요.
+   - 변환된 파일은 Converted Folder에 저장됩니다.
+
+2. 수동 실행 방법
+   - 명령 프롬프트 또는 PowerShell을 열고
+   - 다음 명령어를 입력하세요:
+     node convert_infragistics_to_tabulator.js
+
+3. 파일 배치 방법
+   - 변환할 HTML, JS 파일들을 "Standard Folder"에 넣으세요.
+   - 변환된 파일은 자동으로 "Converted Folder"에 저장됩니다.
+
+============================================================
+  지원되는 변환
+============================================================
+
+✓ Infragistics 그리드 → Tabulator 그리드
+  - igDataGrid → Tabulator
+  - igGrid → Tabulator
+
+✓ Infragistics 컨트롤
+  - igTextEditor → input
+  - igDatePicker → input type="date"
+  - igCombo → select
+  - igDialog → 기본 dialog
+
+✓ 자동 처리
+  - jQuery 및 Infragistics 스크립트 제거
+  - Tabulator CSS/JS 자동 추가
+
+============================================================
+  변환 예시
+============================================================
+
+변환 전:
+    $("#grid-container").igDataGrid({
+        dataSource: "data.json",
+        columns: [
+            { headerText: "이름", key: "name" }
+        ]
+    });
+
+변환 후:
+    const table_grid_container = new Tabulator("#grid-container", {
+        data: "data.json",
+        layout: "fitDataStretch",
+        columns: [
+            {title: "이름", field: "name"}
+        ]
+    });
+
+============================================================
+  주의사항
+============================================================
+
+✓ 변환된 코드는 검토가 필요합니다.
+✓ 복잡한 Infragistics 기능은 수동 수정이 필요할 수 있습니다.
+✓ 데이터 소스 URL은 그대로 유지됩니다.
+
+============================================================
+
